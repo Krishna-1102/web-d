@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOGIN PAGE</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-image: linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)), url("images/banner.png");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: white;
+    }
+
+    .container {
+      background: rgba(255,255,255,0.15);
+      padding: 30px 25px;
+      width: 330px;
+      border-radius: 12px;
+      text-align: center;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    .top-logo {
+      width: 90px;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 5px rgba(0,0,0,0.6));
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    label {
+      float: left;
+      margin: 8px 0 4px;
+      font-size: 15px;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .error {
+      color: #ffb3b3;
+      font-size: 13px;
+      float: left;
+      margin-bottom: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #ff4747;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff3030;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <img src="images/logo3.png" class="top-logo">
+
+    <h1>Login Page</h1>
+
+    <form id="myForm">
+
+      <label>Name:</label>
+      <input type="text" id="name">
+      <span id="nameError" class="error"></span>
+
+      <label>Email:</label>
+      <input type="email" id="email">
+      <span id="emailError" class="error"></span>
+
+      <label>Age:</label>
+      <input type="number" id="age">
+      <span id="ageError" class="error"></span>
+
+      <button type="button" onclick="validateForm()">Submit</button>
+
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      // Reset errors
+      document.getElementById("nameError").textContent = "";
+      document.getElementById("emailError").textContent = "";
+      document.getElementById("ageError").textContent = "";
+
+      let isValid = true;
+
+      // NAME VALIDATION
+      const name = document.getElementById("name").value.trim();
+      if (name === "") {
+        document.getElementById("nameError").textContent = "Name is required.";
+        isValid = false;
+      }
+
+      // STRICT EMAIL VALIDATION
+      const email = document.getElementById("email").value.trim();
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|org|net|edu|co\.in|gov)$/;
+
+      if (email === "") {
+        document.getElementById("emailError").textContent = "Email is required.";
+        isValid = false;
+      } 
+      else if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent = "Enter a valid email.";
+        isValid = false;
+      }
+
+      // AGE VALIDATION
+      const age = document.getElementById("age").value.trim();
+      if (age === "") {
+        document.getElementById("ageError").textContent = "Age is required.";
+        isValid = false;
+      } 
+      else if (isNaN(age) || age <= 0) {
+        document.getElementById("ageError").textContent = "Enter valid age.";
+        isValid = false;
+      }
+
+      // REDIRECT IF VALID
+      if (isValid) {
+        alert("WELCOME TO THE WORLD OF CRAFTS");
+        localStorage.setItem("isLoggedIn", "true");
+
+        window.location.href = "index.html";
+      }
+    }
+  </script>
+
+</body>
+</html>
